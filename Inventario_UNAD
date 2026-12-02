@@ -1,0 +1,31 @@
+# 1. Matriz con al menos 5 artículos
+# Formato: [Código, Nombre, Stock actual, Stock mínimo]
+inventario = [
+    ["ART001", "Cuaderno A4", 15, 20],
+    ["ART002", "Lápiz HB", 30, 25],
+    ["ART003", "Bolígrafo Azul", 8, 15],
+    ["ART004", "Carpeta", 12, 12],
+    ["ART005", "Resaltador", 5, 10]
+]
+
+# 2. Función para calcular cantidad a pedir
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+    """Devuelve la cantidad exacta que se debe reabastecer"""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# 3. Procesar y mostrar resultados
+print("Articulos que necesitan reabastecimiento:\n")
+
+for articulo in inventario:
+    nombre = articulo[1]
+    actual = articulo[2]
+    minimo = articulo[3]
+    cantidad = calcular_cantidad_pedir(actual, minimo)
+    
+    if cantidad > 0:
+        print(f"{nombre}: Pedir -> {cantidad} unidades")
+    else:
+        print(f"{nombre}: No necesita pedido")
